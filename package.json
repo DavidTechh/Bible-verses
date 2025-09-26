@@ -1,0 +1,14 @@
+{
+  "name": "sacred-verses-landscapes",
+  "version": "1.0.0",
+  "description": "A spiritual journey through beautiful landscapes with biblical verses",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "serve": "npx serve -s . -l 8000"
+  },
+  "keywords": ["html", "css", "javascript", "biblical", "verses", "landscapes"],
+  "author": "",
+  "license": "MIT",
+  "type": "module"
+}

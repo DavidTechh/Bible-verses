@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.landscape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: cameraMovement 30s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+.landscape.active {
+    opacity: 1;
+}
+
+.landscape:nth-child(odd) {
+    animation: oceanWaves 20s ease-in-out infinite;
+}
+
+.landscape:nth-child(even) {
+    animation: mountainZoom 25s ease-in-out infinite;
+}
+
+/* Ocean wave movement simulation */
+@keyframes oceanWaves {
+    0%, 100% { 
+        transform: scale(1.1) translateX(0px) translateY(0px);
+        filter: brightness(1) contrast(1) hue-rotate(0deg);
+    }
+    25% { 
+        transform: scale(1.15) translateX(-15px) translateY(-8px);
+        filter: brightness(1.1) contrast(1.1) hue-rotate(2deg);
+    }
+    50% { 
+        transform: scale(1.2) translateX(10px) translateY(5px);
+        filter: brightness(0.95) contrast(1.05) hue-rotate(-1deg);
+    }
+    75% { 
+        transform: scale(1.12) translateX(-8px) translateY(-3px);
+        filter: brightness(1.05) contrast(1.08) hue-rotate(1deg);
+    }
+}
+
+/* Mountain camera zoom and pan */
+@keyframes mountainZoom {
+    0%, 100% { 
+        transform: scale(1.05) translateX(0px) translateY(0px);
+        filter: brightness(1) saturate(1);
+    }
+    33% { 
+        transform: scale(1.2) translateX(-20px) translateY(-10px);
+        filter: brightness(1.1) saturate(1.1);
+    }
+    66% { 
+        transform: scale(1.15) translateX(15px) translateY(8px);
+        filter: brightness(0.9) saturate(1.05);
+    }
+}
+
+/* Camera movement for general landscapes */
+@keyframes cameraMovement {
+    0%, 100% { 
+        transform: scale(1.1) translateY(0px) translateX(0px) rotate(0deg);
+        filter: brightness(1) saturate(1) contrast(1);
+    }
+    20% { 
+        transform: scale(1.18) translateY(-12px) translateX(18px) rotate(0.5deg);
+        filter: brightness(1.05) saturate(1.1) contrast(1.02);
+    }
+    40% { 
+        transform: scale(1.25) translateY(8px) translateX(-10px) rotate(-0.3deg);
+        filter: brightness(0.95) saturate(1.05) contrast(1.05);
+    }
+    60% { 
+        transform: scale(1.15) translateY(-5px) translateX(12px) rotate(0.2deg);
+        filter: brightness(1.08) saturate(0.98) contrast(1.03);
+    }
+    80% { 
+        transform: scale(1.22) translateY(10px) translateX(-15px) rotate(-0.4deg);
+        filter: brightness(1.02) saturate(1.08) contrast(0.98);
+    }
+}
+
+/* Tree swaying animation */
+.tree-sway {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 70%, rgba(34, 139, 34, 0.1) 100%);
+    animation: treeSway 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes treeSway {
+    0%, 100% { 
+        transform: skewX(0deg) translateX(0px);
+        opacity: 0.3;
+    }
+    25% { 
+        transform: skewX(1deg) translateX(3px);
+        opacity: 0.5;
+    }
+    50% { 
+        transform: skewX(-0.5deg) translateX(-2px);
+        opacity: 0.4;
+    }
+    75% { 
+        transform: skewX(0.8deg) translateX(2px);
+        opacity: 0.6;
+    }
+}
+
+/* Water ripple effect */
+.water-ripples {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(0deg, rgba(0, 100, 200, 0.1) 0%, transparent 100%);
+    animation: waterRipples 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes waterRipples {
+    0%, 100% { 
+        transform: scaleY(1) translateY(0px);
+        opacity: 0.2;
+    }
+    33% { 
+        transform: scaleY(1.05) translateY(-2px);
+        opacity: 0.4;
+    }
+    66% { 
+        transform: scaleY(0.98) translateY(1px);
+        opacity: 0.3;
+    }
+}
+
+.atmosphere-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(0,100,255,0.08) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(255,255,255,0.05) 0%, transparent 30%);
+    animation: atmosphereShift 35s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes atmosphereShift {
+    0%, 100% { 
+        opacity: 0.4;
+        transform: translateX(0px) translateY(0px) scale(1);
+    }
+    25% { 
+        opacity: 0.7;
+        transform: translateX(25px) translateY(-15px) scale(1.02);
+    }
+    50% { 
+        opacity: 0.8;
+        transform: translateX(-15px) translateY(20px) scale(0.98);
+    }
+    75% { 
+        opacity: 0.5;
+        transform: translateX(30px) translateY(5px) scale(1.01);
+    }
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 24px;
+}
+
+.verse-container {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s ease;
+}
+
+.verse-container.fade-out {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.verse-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 500;
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.05em;
+}
+
+.verse-reference {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.1em;
+}
+
+.progress-indicators {
+    margin-top: 48px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: white;
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.particle:nth-child(1) { top: 20%; left: 20%; animation: float 6s ease-in-out infinite; animation-delay: 0s; }
+.particle:nth-child(2) { top: 40%; right: 25%; animation: float 8s ease-in-out infinite; animation-delay: 2s; }
+.particle:nth-child(3) { bottom: 30%; left: 35%; animation: float 7s ease-in-out infinite; animation-delay: 4s; }
+.particle:nth-child(4) { bottom: 20%; right: 20%; animation: float 9s ease-in-out infinite; animation-delay: 1s; }
+.particle:nth-child(5) { top: 60%; left: 33%; animation: float 5s ease-in-out infinite; animation-delay: 3s; }
+.particle:nth-child(6) { bottom: 40%; right: 25%; animation: float 10s ease-in-out infinite; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.2;
+    }
+    25% { 
+        transform: translateY(-15px) translateX(10px) scale(1.2);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translateY(-8px) translateX(-5px) scale(0.8);
+        opacity: 0.8;
+    }
+    75% { 
+        transform: translateY(-20px) translateX(8px) scale(1.1);
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        padding: 16px;
+    }
+    
+    .verse-text {
+        margin-bottom: 24px;
+    }
+    
+    .progress-indicators {
+        margin-top: 32px;
+    }
+    
+    .copyright {
+        font-size: 0.75rem;
+    }
+}
+
+.copyright {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Crimson Text', serif;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+
+.copyright .cross {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
+}
